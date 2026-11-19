@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WarehouseSearchSystem.Domain", "WarehouseSearchSystem.Domain\WarehouseSearchSystem.Domain.csproj", "{FE9D5EF9-302A-41DE-80E4-A82FEA8E2339}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WarehouseSearchSystem.DAL", "WarehouseSearchSystem.DAL\WarehouseSearchSystem.DAL.csproj", "{0B48EFA3-CF30-42C7-94A7-BF71CCF1BAD0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WarehouseSearchSystem.Service", "WarehouseSearchSystem.Service\WarehouseSearchSystem.Service.csproj", "{5C7CC155-18F9-4791-8ABB-CC84A9FE243D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WarehouseSearchSystem.Controller", "WarehouseSearchSystem.Controller\WarehouseSearchSystem.Controller.csproj", "{2F780512-4CEA-49D5-BEC3-CE53BEA82664}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WarehouseSearchSystem.View", "WarehouseSearchSystem.View\WarehouseSearchSystem.View.csproj", "{3600AA75-BCB6-43DF-9C7C-045FA6DE08F1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WarehouseSearchSystem.Main", "WarehouseSearchSystem.Main\WarehouseSearchSystem.Main.csproj", "{439E6A72-A7E3-4442-94B0-7896B42FC99A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WarehouseSearchSystem.Tests", "WarehouseSearchSystem.Tests\WarehouseSearchSystem.Tests.csproj", "{7C57EEDB-7899-44C7-B1E0-60911E85E5B4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FE9D5EF9-302A-41DE-80E4-A82FEA8E2339}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FE9D5EF9-302A-41DE-80E4-A82FEA8E2339}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FE9D5EF9-302A-41DE-80E4-A82FEA8E2339}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FE9D5EF9-302A-41DE-80E4-A82FEA8E2339}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0B48EFA3-CF30-42C7-94A7-BF71CCF1BAD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B48EFA3-CF30-42C7-94A7-BF71CCF1BAD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B48EFA3-CF30-42C7-94A7-BF71CCF1BAD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B48EFA3-CF30-42C7-94A7-BF71CCF1BAD0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5C7CC155-18F9-4791-8ABB-CC84A9FE243D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C7CC155-18F9-4791-8ABB-CC84A9FE243D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C7CC155-18F9-4791-8ABB-CC84A9FE243D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C7CC155-18F9-4791-8ABB-CC84A9FE243D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2F780512-4CEA-49D5-BEC3-CE53BEA82664}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F780512-4CEA-49D5-BEC3-CE53BEA82664}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F780512-4CEA-49D5-BEC3-CE53BEA82664}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F780512-4CEA-49D5-BEC3-CE53BEA82664}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3600AA75-BCB6-43DF-9C7C-045FA6DE08F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3600AA75-BCB6-43DF-9C7C-045FA6DE08F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3600AA75-BCB6-43DF-9C7C-045FA6DE08F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3600AA75-BCB6-43DF-9C7C-045FA6DE08F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{439E6A72-A7E3-4442-94B0-7896B42FC99A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{439E6A72-A7E3-4442-94B0-7896B42FC99A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{439E6A72-A7E3-4442-94B0-7896B42FC99A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{439E6A72-A7E3-4442-94B0-7896B42FC99A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C57EEDB-7899-44C7-B1E0-60911E85E5B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C57EEDB-7899-44C7-B1E0-60911E85E5B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C57EEDB-7899-44C7-B1E0-60911E85E5B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C57EEDB-7899-44C7-B1E0-60911E85E5B4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
