@@ -27,4 +27,12 @@ public class ProductService : IProductService
     {
         return productDao.GetAll().FirstOrDefault(product => product.Id == id);
     }
+    
+    // Returns products whose category equals the given text, ignoring case.
+    public List<Product> FindByCategory(string category)
+    {
+        return productDao.GetAll()
+            .Where(product => string.Equals(product.Category, category, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
 }

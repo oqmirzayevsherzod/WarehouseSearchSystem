@@ -10,4 +10,7 @@ public interface IProductService
 
     // Returns the product with this ID, or null if it does not exist.
     Product? FindById(int id);
+    
+    // Returns all products in the given category. Case does not matter.
+    List<Product> FindByCategory(string category);
 }
