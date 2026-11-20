@@ -14,4 +14,10 @@
       <ProjectReference Include="..\WarehouseSearchSystem.View\WarehouseSearchSystem.View.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+        <None Update="Resources\products.csv">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
 </Project>

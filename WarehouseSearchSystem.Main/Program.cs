@@ -6,7 +6,7 @@ using WarehouseSearchSystem.Service.Services;
 using WarehouseSearchSystem.View;
 
 // Name of the data file. We will change it when we know the real file name.
-string dataFile = "products.txt";
+string dataFile = "Resources/products.csv";
 
 // Build the layers from the bottom up.
 var source = new ProductCsvSource(dataFile);
