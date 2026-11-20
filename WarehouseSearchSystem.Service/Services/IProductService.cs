@@ -13,4 +13,7 @@ public interface IProductService
     
     // Returns all products in the given category. Case does not matter.
     List<Product> FindByCategory(string category);
+    
+    // Returns products whose price is between min and max (both included).
+    List<Product> FindByPriceRange(decimal min, decimal max);
 }

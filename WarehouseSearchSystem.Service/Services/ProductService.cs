@@ -35,4 +35,18 @@ public class ProductService : IProductService
             .Where(product => string.Equals(product.Category, category, StringComparison.OrdinalIgnoreCase))
             .ToList();
     }
+    
+    // Returns products with a price in the given range.
+    public List<Product> FindByPriceRange(decimal min, decimal max)
+    {
+        // Business rule: the lower bound cannot be bigger than the upper bound.
+        if (min > max)
+        {
+            throw new ArgumentException("Minimum price cannot be greater than maximum price.");
+        }
+
+        return productDao.GetAll()
+            .Where(product => product.Price >= min && product.Price <= max)
+            .ToList();
+    }
 }
