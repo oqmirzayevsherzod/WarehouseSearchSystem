@@ -111,7 +111,7 @@ public class ControllerTests
         string result = controller.Execute(request);
 
         // Assert
-        Assert.Equal("Error: unknown command.", result);
+        Assert.Equal("Error: unknown command \"delete\". Type help to see the commands.", result);
     }
     
     [Fact]

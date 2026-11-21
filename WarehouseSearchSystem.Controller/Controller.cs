@@ -36,29 +36,36 @@ public class Controller
         return new Request(command, parameters);
     }
 
-    // Runs the command and returns the result as text.
+        // Runs the command and returns the result as text.
     public string Execute(Request request)
     {
+        // Empty input: nothing to run.
+        if (string.IsNullOrEmpty(request.Command))
+        {
+            return "Type a command, or help to see the list.";
+        }
+
         // "find <type> <value>" searches products.
         if (request.Command == "find")
         {
             if (request.Parameters.Length < 2)
             {
-                return "Error: use find <category|id|name|price> <value>.";
+                return "Error: missing value. Example: find category dishes";
             }
 
             string type = request.Parameters[0];
+            string value = request.Parameters[1];
 
             if (type == "category")
             {
-                return FormatProducts(productService.FindByCategory(request.Parameters[1]));
+                return FormatProducts(productService.FindByCategory(value));
             }
 
             if (type == "id")
             {
-                if (!int.TryParse(request.Parameters[1], out int id))
+                if (!int.TryParse(value, out int id))
                 {
-                    return "Error: id must be a whole number.";
+                    return "Error: id must be a whole number. Example: find id 2";
                 }
 
                 var product = productService.FindById(id);
@@ -69,22 +76,22 @@ public class Controller
 
             if (type == "name")
             {
-                return FormatProducts(productService.FindByName(request.Parameters[1]));
+                return FormatProducts(productService.FindByName(value));
             }
 
             if (type == "price")
             {
                 if (request.Parameters.Length < 3
-                    || !decimal.TryParse(request.Parameters[1], out decimal min)
+                    || !decimal.TryParse(value, out decimal min)
                     || !decimal.TryParse(request.Parameters[2], out decimal max))
                 {
-                    return "Error: use find price <min> <max>.";
+                    return "Error: use find price <min> <max>. Example: find price 10 50";
                 }
 
                 return FormatProducts(productService.FindByPriceRange(min, max));
             }
 
-            return "Error: unknown search type.";
+            return $"Error: unknown search type \"{type}\". Use category, id, name or price. Example: find name plate";
         }
 
         // "help" shows the list of commands.
@@ -102,7 +109,15 @@ public class Controller
         // "all" shows every product. Optional sort: id, name or price.
         if (request.Command == "all")
         {
-            string sortBy = request.Parameters.Length > 0 ? request.Parameters[0] : "id";
+            string sortBy = request.Parameters.Length > 0
+                ? request.Parameters[0].ToLower()
+                : "id";
+
+            if (sortBy != "id" && sortBy != "name" && sortBy != "price")
+            {
+                return $"Error: unknown sort option \"{sortBy}\". Use: all, all id, all name or all price.";
+            }
+
             return FormatProducts(productService.GetSorted(sortBy));
         }
 
@@ -112,7 +127,7 @@ public class Controller
             return "exit";
         }
 
-        return "Error: unknown command.";
+        return $"Error: unknown command \"{request.Command}\". Type help to see the commands.";
     }
 
     // Turns a list of products into text, one product per line.
