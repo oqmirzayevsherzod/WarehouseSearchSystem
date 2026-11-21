@@ -9,7 +9,7 @@ Course: EPAM .NET Fundamentals (SE1142_FP)
 | 2 | Analysis | 2026-11-20 | 2026-11-20 | MVP: find by category, all with sort, exit. Extra: find by id, name and price, help |
 | 3 | Use Cases | 2026-11-20 | 2026-11-21 | Start, find (category, id, name, price), all (id, name, price), help, exit, wrong input |
 | 4 | Search for Solutions | 2026-11-19 | 2026-11-19 | Layered architecture chosen; seven projects created with references |
-| 5 | Software Development | 2026-11-19 | 2026-11-21 | Domain, DAL, Service, Controller, View and Main implemented; CSV data source |
+| 5 | Software Development | 2026-11-19 | 2026-11-21 | Domain, DAL, Service, Controller, View and Main implemented; CSV data source by default, JSON optional |
 | 6 | Development Completion | | | |
 | 7 | Presentation | | | |
 
@@ -28,13 +28,22 @@ Course: EPAM .NET Fundamentals (SE1142_FP)
 
 ## Tests
 
-- Service tests: 7 tests (GetAll, FindById, FindByCategory, FindByPriceRange, errors).
-- Controller tests: 8 tests (input parsing, find, exit, unknown command, find by ID, find by price, find by name, help).
-- DAL tests: 7 tests (valid line, invalid price, wrong column count, missing file, header only, valid file with empty lines, bad line).
-- All 25 tests pass.
+- Service tests: 7 tests (GetAll, FindById, FindByCategory, FindByName, FindByPriceRange, errors).
+- Controller tests: 10 tests (input parsing, find by category, id, name and price, exit, unknown command, help).
+- DAL tests: 10 tests.
+    - CSV line parsing: 3 tests (valid line, invalid price, wrong column count).
+    - CSV file reading: 4 tests (missing file, header only, valid file with empty lines, bad line).
+    - JSON file reading: 3 tests (valid JSON, missing file, invalid JSON).
+- Total: 27 tests written for the project, all passing. Test Explorer also shows 1 template test (UnitTest1), which is not part of the project.
+
+## Ideas worth implementing
+
+- View: `IView` interface, so `Program.cs` depends on the contract, not on the console class.
+- View: `help` command, clear error messages with usage examples.
+- DAL: JSON data source (`ProductJsonDao`, `ProductJsonDaoFactory`), selected by passing a `.json` file as the program argument.
 
 ## Known issues
 
 - The data file is `Resources/products.csv`: UTF-8, values separated by `;`, columns `Id;Name;Category;Price;Quantity`, first line is a header. The teacher confirmed this format is acceptable.
 - Combined search (for example, category and price together) is not implemented. The teacher confirmed that AND is enough, so this is planned as an extra.
-- Wrong input shows the wrong value and a usage example (for example: find color plate).
+- Other ideas from the list are not implemented: caching, repository and unit of work, DTO, command dictionary, configuration file and DI container.
