@@ -12,7 +12,7 @@ var source = new ProductCsvSource(dataFile);
 var daoFactory = new ProductDaoFactory(source);
 var productService = new ProductService(daoFactory);
 var controller = new WarehouseSearchSystem.Controller.Controller(productService);
-var view = new ConsoleView();
+IView view = new ConsoleView();
 
 view.ShowWelcome();
 

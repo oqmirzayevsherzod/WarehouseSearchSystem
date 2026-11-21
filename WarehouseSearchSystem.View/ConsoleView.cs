@@ -3,7 +3,7 @@
 namespace WarehouseSearchSystem.View;
 
 // Shows text on the screen and reads what the user types.
-public class ConsoleView
+public class ConsoleView : IView
 {
     // Shows the program name, version, date, developer info and menu.
     public void ShowWelcome()
