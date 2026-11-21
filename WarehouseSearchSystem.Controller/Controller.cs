@@ -87,6 +87,18 @@ public class Controller
             return "Error: unknown search type.";
         }
 
+        // "help" shows the list of commands.
+        if (request.Command == "help")
+        {
+            return "Commands:\n" +
+                   "  find category <name>\n" +
+                   "  find id <number>\n" +
+                   "  find name <text>\n" +
+                   "  find price <min> <max>\n" +
+                   "  all [id|name|price]\n" +
+                   "  exit";
+        }
+
         // "all" shows every product. Optional sort: id, name or price.
         if (request.Command == "all")
         {

@@ -157,4 +157,19 @@ public class ControllerTests
         // Assert
         Assert.Equal("2 Bowl Dishes 12 5", result);
     }
+    
+    [Fact]
+    public void Execute_Help_ReturnsCommandList()
+    {
+        // Arrange
+        var controller = CreateController();
+        var request = controller.GetRequest("help");
+
+        // Act
+        string result = controller.Execute(request);
+
+        // Assert
+        Assert.Contains("find category <name>", result);
+        Assert.Contains("exit", result);
+    }
 }
