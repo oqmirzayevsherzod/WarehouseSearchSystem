@@ -36,26 +36,50 @@ public class Controller
         return new Request(command, parameters);
     }
 
-    // Runs the command and returns the result as text.
+        // Runs the command and returns the result as text.
     public string Execute(Request request)
     {
-        // "find category <name>" shows products in one category.
+        // "find <type> <value>" searches products.
         if (request.Command == "find")
         {
             if (request.Parameters.Length < 2)
             {
-                return "Error: use find category <name>.";
+                return "Error: use find <category|id|price> <value>.";
             }
 
             string type = request.Parameters[0];
-            string value = request.Parameters[1];
 
-            if (type != "category")
+            if (type == "category")
             {
-                return "Error: unknown search type.";
+                return FormatProducts(productService.FindByCategory(request.Parameters[1]));
             }
 
-            return FormatProducts(productService.FindByCategory(value));
+            if (type == "id")
+            {
+                if (!int.TryParse(request.Parameters[1], out int id))
+                {
+                    return "Error: id must be a whole number.";
+                }
+
+                var product = productService.FindById(id);
+                return product == null
+                    ? "No products found."
+                    : FormatProducts(new List<Product> { product });
+            }
+
+            if (type == "price")
+            {
+                if (request.Parameters.Length < 3
+                    || !decimal.TryParse(request.Parameters[1], out decimal min)
+                    || !decimal.TryParse(request.Parameters[2], out decimal max))
+                {
+                    return "Error: use find price <min> <max>.";
+                }
+
+                return FormatProducts(productService.FindByPriceRange(min, max));
+            }
+
+            return "Error: unknown search type.";
         }
 
         // "all" shows every product. Optional sort: id, name or price.
