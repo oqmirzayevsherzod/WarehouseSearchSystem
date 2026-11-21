@@ -5,7 +5,7 @@ using WarehouseSearchSystem.Service;
 using WarehouseSearchSystem.Service.Services;
 using WarehouseSearchSystem.View;
 
-// Default data file is CSV. A .json file can be given as the first argument.
+// The default data file is CSV. A .json file can be given as the first argument.
 string dataFile = args.Length > 0 ? args[0] : "Resources/products.csv";
 
 // Choose the data reader by the file extension.
