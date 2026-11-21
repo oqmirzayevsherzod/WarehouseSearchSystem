@@ -1,13 +1,16 @@
 ﻿namespace WarehouseSearchSystem.Domain.Entities;
 
+// A product in the warehouse.
 public class Product
 {
-    public int Id { get; set; }
+    // Values can be set only when the object is created.
+    public int Id { get; init; }
 
-    public string Name { get; set; } = string.Empty;
-    public string Category { get; set; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
 
-    public decimal Price { get; set; }
+    public string Category { get; init; } = string.Empty;
 
-    public int Quantity { get; set; }
+    public decimal Price { get; init; }
+
+    public int Quantity { get; init; }
 }
