@@ -16,4 +16,7 @@ public interface IProductService
     
     // Returns products whose price is between min and max (both included).
     List<Product> FindByPriceRange(decimal min, decimal max);
+    
+    // Returns all products sorted by "id", "name" or "price".
+    List<Product> GetSorted(string sortBy);
 }

@@ -51,6 +51,24 @@ public class ProductService : IProductService
             .Where(product => product.Price >= min && product.Price <= max)
             .ToList();
     }
+    
+    // Returns all products in the chosen order.
+    public List<Product> GetSorted(string sortBy)
+    {
+        var products = GetProducts();
+
+        switch (sortBy.ToLower())
+        {
+            case "id":
+                return products.OrderBy(p => p.Id).ToList();
+            case "name":
+                return products.OrderBy(p => p.Name).ToList();
+            case "price":
+                return products.OrderBy(p => p.Price).ToList();
+            default:
+                throw new ServiceException("Unknown sort option. Use id, name or price.");
+        }
+    }
 
     // Gets products from the DAO. If the DAO fails, throws a ServiceException instead.
     private List<Product> GetProducts()

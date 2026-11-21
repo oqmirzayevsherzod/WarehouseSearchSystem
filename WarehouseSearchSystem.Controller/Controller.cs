@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using WarehouseSearchSystem.Domain.Entities;
 using WarehouseSearchSystem.Service.Services;
@@ -38,12 +39,12 @@ public class Controller
     // Runs the command and returns the result as text.
     public string Execute(Request request)
     {
-        // "find" needs a search type and a value, for example "find category plate".
+        // "find category <name>" shows products in one category.
         if (request.Command == "find")
         {
             if (request.Parameters.Length < 2)
             {
-                return "Error: use find <category> <value>.";
+                return "Error: use find category <name>.";
             }
 
             string type = request.Parameters[0];
@@ -54,14 +55,14 @@ public class Controller
                 return "Error: unknown search type.";
             }
 
-            var products = productService.FindByCategory(value);
+            return FormatProducts(productService.FindByCategory(value));
+        }
 
-            if (products.Count == 0)
-            {
-                return "No products found.";
-            }
-
-            return string.Join(Environment.NewLine, products.Select(p => $"{p.Id} {p.Name} {p.Category} {p.Price} {p.Quantity}"));
+        // "all" shows every product. Optional sort: id, name or price.
+        if (request.Command == "all")
+        {
+            string sortBy = request.Parameters.Length > 0 ? request.Parameters[0] : "id";
+            return FormatProducts(productService.GetSorted(sortBy));
         }
 
         // "exit" ends the program. The View will check for this.
@@ -71,5 +72,17 @@ public class Controller
         }
 
         return "Error: unknown command.";
+    }
+
+    // Turns a list of products into text, one product per line.
+    private static string FormatProducts(List<Product> products)
+    {
+        if (products.Count == 0)
+        {
+            return "No products found.";
+        }
+
+        return string.Join(Environment.NewLine,
+            products.Select(p => $"{p.Id} {p.Name} {p.Category} {p.Price} {p.Quantity}"));
     }
 }
