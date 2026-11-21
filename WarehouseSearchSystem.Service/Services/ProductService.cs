@@ -52,6 +52,14 @@ public class ProductService : IProductService
             .ToList();
     }
     
+    // Returns products whose name contains the given text, ignoring case.
+    public List<Product> FindByName(string name)
+    {
+        return GetProducts()
+            .Where(product => product.Name.Contains(name, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+    
     // Returns all products in the chosen order.
     public List<Product> GetSorted(string sortBy)
     {

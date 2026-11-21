@@ -36,7 +36,7 @@ public class Controller
         return new Request(command, parameters);
     }
 
-        // Runs the command and returns the result as text.
+    // Runs the command and returns the result as text.
     public string Execute(Request request)
     {
         // "find <type> <value>" searches products.
@@ -44,7 +44,7 @@ public class Controller
         {
             if (request.Parameters.Length < 2)
             {
-                return "Error: use find <category|id|price> <value>.";
+                return "Error: use find <category|id|name|price> <value>.";
             }
 
             string type = request.Parameters[0];
@@ -65,6 +65,11 @@ public class Controller
                 return product == null
                     ? "No products found."
                     : FormatProducts(new List<Product> { product });
+            }
+
+            if (type == "name")
+            {
+                return FormatProducts(productService.FindByName(request.Parameters[1]));
             }
 
             if (type == "price")
