@@ -11,10 +11,22 @@ public class Controller
 {
     private readonly IProductService productService;
 
+    // Maps each command name to the method that handles it.
+    private readonly Dictionary<string, Func<Request, string>> commands;
+
     // The service is given from outside.
     public Controller(IProductService productService)
     {
         this.productService = productService;
+
+        // To add a new command, add one line here.
+        commands = new Dictionary<string, Func<Request, string>>
+        {
+            { "find", FindProducts },
+            { "all", ShowAll },
+            { "help", ShowHelp },
+            { "exit", request => "exit" }
+        };
     }
 
     // Splits the text into a command and parameters.
@@ -36,7 +48,7 @@ public class Controller
         return new Request(command, parameters);
     }
 
-        // Runs the command and returns the result as text.
+    // Runs the command and returns the result as text.
     public string Execute(Request request)
     {
         // Empty input: nothing to run.
@@ -45,89 +57,89 @@ public class Controller
             return "Type a command, or help to see the list.";
         }
 
-        // "find <type> <value>" searches products.
-        if (request.Command == "find")
+        // If the command is in the dictionary, run its method.
+        if (commands.TryGetValue(request.Command, out var handler))
         {
-            if (request.Parameters.Length < 2)
-            {
-                return "Error: missing value. Example: find category dishes";
-            }
-
-            string type = request.Parameters[0];
-            string value = request.Parameters[1];
-
-            if (type == "category")
-            {
-                return FormatProducts(productService.FindByCategory(value));
-            }
-
-            if (type == "id")
-            {
-                if (!int.TryParse(value, out int id))
-                {
-                    return "Error: id must be a whole number. Example: find id 2";
-                }
-
-                var product = productService.FindById(id);
-                return product == null
-                    ? "No products found."
-                    : FormatProducts(new List<Product> { product });
-            }
-
-            if (type == "name")
-            {
-                return FormatProducts(productService.FindByName(value));
-            }
-
-            if (type == "price")
-            {
-                if (request.Parameters.Length < 3
-                    || !decimal.TryParse(value, out decimal min)
-                    || !decimal.TryParse(request.Parameters[2], out decimal max))
-                {
-                    return "Error: use find price <min> <max>. Example: find price 10 50";
-                }
-
-                return FormatProducts(productService.FindByPriceRange(min, max));
-            }
-
-            return $"Error: unknown search type \"{type}\". Use category, id, name or price. Example: find name plate";
-        }
-
-        // "help" shows the list of commands.
-        if (request.Command == "help")
-        {
-            return "Commands:\n" +
-                   "  find category <name>\n" +
-                   "  find id <number>\n" +
-                   "  find name <text>\n" +
-                   "  find price <min> <max>\n" +
-                   "  all [id|name|price]\n" +
-                   "  exit";
-        }
-
-        // "all" shows every product. Optional sort: id, name or price.
-        if (request.Command == "all")
-        {
-            string sortBy = request.Parameters.Length > 0
-                ? request.Parameters[0].ToLower()
-                : "id";
-
-            if (sortBy != "id" && sortBy != "name" && sortBy != "price")
-            {
-                return $"Error: unknown sort option \"{sortBy}\". Use: all, all id, all name or all price.";
-            }
-
-            return FormatProducts(productService.GetSorted(sortBy));
-        }
-
-        // "exit" ends the program. The View will check for this.
-        if (request.Command == "exit")
-        {
-            return "exit";
+            return handler(request);
         }
 
         return $"Error: unknown command \"{request.Command}\". Type help to see the commands.";
+    }
+
+    // Handles "find <type> <value>".
+    private string FindProducts(Request request)
+    {
+        if (request.Parameters.Length < 2)
+        {
+            return "Error: missing value. Example: find category dishes";
+        }
+
+        string type = request.Parameters[0];
+        string value = request.Parameters[1];
+
+        if (type == "category")
+        {
+            return FormatProducts(productService.FindByCategory(value));
+        }
+
+        if (type == "id")
+        {
+            if (!int.TryParse(value, out int id))
+            {
+                return "Error: id must be a whole number. Example: find id 2";
+            }
+
+            var product = productService.FindById(id);
+            return product == null
+                ? "No products found."
+                : FormatProducts(new List<Product> { product });
+        }
+
+        if (type == "name")
+        {
+            return FormatProducts(productService.FindByName(value));
+        }
+
+        if (type == "price")
+        {
+            if (request.Parameters.Length < 3
+                || !decimal.TryParse(value, out decimal min)
+                || !decimal.TryParse(request.Parameters[2], out decimal max))
+            {
+                return "Error: use find price <min> <max>. Example: find price 10 50";
+            }
+
+            return FormatProducts(productService.FindByPriceRange(min, max));
+        }
+
+        return $"Error: unknown search type \"{type}\". Use category, id, name or price. Example: find name plate";
+    }
+
+    // Handles "all [id|name|price]".
+    private string ShowAll(Request request)
+    {
+        string sortBy = request.Parameters.Length > 0
+            ? request.Parameters[0].ToLower()
+            : "id";
+
+        if (sortBy != "id" && sortBy != "name" && sortBy != "price")
+        {
+            return $"Error: unknown sort option \"{sortBy}\". Use: all, all id, all name or all price.";
+        }
+
+        return FormatProducts(productService.GetSorted(sortBy));
+    }
+
+    // Handles "help".
+    private string ShowHelp(Request request)
+    {
+        return "Commands:\n" +
+               "  find category <name>\n" +
+               "  find id <number>\n" +
+               "  find name <text>\n" +
+               "  find price <min> <max>\n" +
+               "  all [id|name|price]\n" +
+               "  exit";
     }
 
     // Turns a list of products into text, one product per line.
