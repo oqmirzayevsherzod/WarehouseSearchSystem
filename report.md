@@ -37,4 +37,4 @@ Course: EPAM .NET Fundamentals (SE1142_FP)
 
 - The data file is `Resources/products.csv`: UTF-8, values separated by `;`, columns `Id;Name;Category;Price;Quantity`, first line is a header. The teacher confirmed this format is acceptable.
 - Combined search (for example, category and price together) is not implemented. The teacher confirmed that AND is enough, so this is planned as an extra.
-- Wrong sort or search option messages are simple and do not yet show a full usage example.
+- Wrong input shows the wrong value and a usage example (for example: find color plate).
