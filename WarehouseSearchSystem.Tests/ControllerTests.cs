@@ -113,4 +113,34 @@ public class ControllerTests
         // Assert
         Assert.Equal("Error: unknown command.", result);
     }
+    
+    [Fact]
+    public void Execute_FindById_ReturnsOneProduct()
+    {
+        // Arrange
+        var controller = CreateController();
+        var request = controller.GetRequest("find id 2");
+
+        // Act
+        string result = controller.Execute(request);
+
+        // Assert
+        Assert.Equal("2 Bowl Dishes 12 5", result);
+    }
+
+    [Fact]
+    public void Execute_FindPriceRange_ReturnsMatchingProducts()
+    {
+        // Arrange
+        var controller = CreateController();
+        var request = controller.GetRequest("find price 10 30");
+
+        // Act
+        string result = controller.Execute(request);
+
+        // Assert
+        Assert.Contains("Bowl", result);
+        Assert.Contains("Plate", result);
+        Assert.DoesNotContain("Pan", result);
+    }
 }
