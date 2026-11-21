@@ -5,31 +5,36 @@ Course: EPAM .NET Fundamentals (SE1142_FP)
 
 | # | Stage | Start date | End date | Comment |
 | --- | --- | --- | --- | --- |
-| 1 | Task Clarification | 2026-11-19 | 2026-11-19 | Task reviewed; data file format and official command list still unknown |
-| 2 | Analysis | 2026-11-20 | | MVP: find by category, all with sort, exit. Extra: price range, ID search |
-| 3 | Use Cases | 2026-11-20 | | Start, find category, all (id/name/price), exit, wrong commands |
+| 1 | Task Clarification | 2026-11-19 | 2026-11-19 | Task reviewed; questions sent to the teacher and answered |
+| 2 | Analysis | 2026-11-20 | 2026-11-20 | MVP: find by category, all with sort, exit. Extra: find by id, name and price, help |
+| 3 | Use Cases | 2026-11-20 | 2026-11-21 | Start, find (category, id, name, price), all (id, name, price), help, exit, wrong input |
 | 4 | Search for Solutions | 2026-11-19 | 2026-11-19 | Layered architecture chosen; seven projects created with references |
-| 5 | Software Development | 2026-11-19 | | Domain, DAL, Service, Controller, View, Main done; ProductCsvSource reads Resources/products.csv |
+| 5 | Software Development | 2026-11-19 | 2026-11-21 | Domain, DAL, Service, Controller, View and Main implemented; CSV data source |
 | 6 | Development Completion | | | |
 | 7 | Presentation | | | |
 
 ## Use cases
 
-- Start: program shows name, version, date, developer info and menu.
-- Find by category: `find category dishes` shows matching products; no match shows "No products found."
-- All products: `all` (sorted by ID), `all name`, `all price` show the full list in the chosen order.
-- Exit: `exit` closes the program.
-- Wrong input: unknown command or sort option shows a clear error message.
+- Start: the program shows its name, version, creation date, developer info and the menu.
+- Find by category: `find category dishes` shows matching products. No match shows "No products found."
+- Find by ID: `find id 2` shows one product.
+- Find by name: `find name plate` shows products whose name contains the text, ignoring case.
+- Find by price: `find price 10 50` shows products in the range, borders included. A minimum greater than the maximum shows an error.
+- All products: `all` (sorted by ID), `all name` and `all price` show the full list in the chosen order.
+- Help: `help` shows the list of commands.
+- Exit: `exit` closes the program with a goodbye message.
+- Wrong input: unknown commands, unknown search types, missing values and invalid numbers show a clear error message. The program keeps running.
+- Missing data file: the program shows the file path it tried to read and keeps running.
 
 ## Tests
 
 - Service tests: 7 tests (GetAll, FindById, FindByCategory, FindByPriceRange, errors).
-- Controller tests: 6 tests (parsing, find, exit, unknown command).
-- DAL tests: 3 tests (valid line, invalid price, wrong column count).
-- All 17 tests pass.
+- Controller tests: 8 tests (input parsing, find, exit, unknown command, find by ID, find by price, find by name, help).
+- DAL tests: 7 tests (valid line, invalid price, wrong column count, missing file, header only, valid file with empty lines, bad line).
+- All 25 tests pass.
 
 ## Known issues
 
-- Data file format (separator, columns, header) not confirmed from the official sample file. Current format is provisional.
-- Search by name and price range is not yet available from the console.
-- Sample data is in `Resources/products.csv`, a provisional file.
+- The data file is `Resources/products.csv`: UTF-8, values separated by `;`, columns `Id;Name;Category;Price;Quantity`, first line is a header. The teacher confirmed this format is acceptable.
+- Combined search (for example, category and price together) is not implemented. The teacher confirmed that AND is enough, so this is planned as an extra.
+- Wrong sort or search option messages are simple and do not yet show a full usage example.
