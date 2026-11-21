@@ -143,4 +143,18 @@ public class ControllerTests
         Assert.Contains("Plate", result);
         Assert.DoesNotContain("Pan", result);
     }
+    
+    [Fact]
+    public void Execute_FindByName_IgnoresCase()
+    {
+        // Arrange
+        var controller = CreateController();
+        var request = controller.GetRequest("find name BOW");
+
+        // Act
+        string result = controller.Execute(request);
+
+        // Assert
+        Assert.Equal("2 Bowl Dishes 12 5", result);
+    }
 }
