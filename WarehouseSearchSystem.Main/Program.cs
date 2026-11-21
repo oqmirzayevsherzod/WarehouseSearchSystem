@@ -1,11 +1,10 @@
-﻿using WarehouseSearchSystem.DAL;
-using WarehouseSearchSystem.DAL.DAO;
+﻿using WarehouseSearchSystem.DAL.DAO;
 using WarehouseSearchSystem.DAL.Sources;
 using WarehouseSearchSystem.Service;
 using WarehouseSearchSystem.Service.Services;
 using WarehouseSearchSystem.View;
 
-// Name of the data file. We will change it when we know the real file name.
+// Name of the data file. Keep the path that works now.
 string dataFile = "Resources/products.csv";
 
 // Build the layers from the bottom up.
@@ -37,7 +36,12 @@ while (true)
     }
     catch (ServiceException ex)
     {
-        // Show the error message and keep the program running.
+        // Known error from the service layer. Show it and continue.
         view.Show("Error: " + ex.Message);
+    }
+    catch (Exception ex)
+    {
+        // Unexpected error. Show it, but do not close the program.
+        view.Show("Unexpected error: " + ex.Message);
     }
 }

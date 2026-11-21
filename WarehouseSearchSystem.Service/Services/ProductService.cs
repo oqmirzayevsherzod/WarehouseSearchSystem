@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using WarehouseSearchSystem.DAL;
 using WarehouseSearchSystem.DAL.DAO;
@@ -38,6 +39,14 @@ public class ProductService : IProductService
             .ToList();
     }
 
+    // Returns products whose name contains the given text, ignoring case.
+    public List<Product> FindByName(string name)
+    {
+        return GetProducts()
+            .Where(product => product.Name.Contains(name, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+
     // Returns products with a price in the given range.
     public List<Product> FindByPriceRange(decimal min, decimal max)
     {
@@ -51,16 +60,8 @@ public class ProductService : IProductService
             .Where(product => product.Price >= min && product.Price <= max)
             .ToList();
     }
-    
-    // Returns products whose name contains the given text, ignoring case.
-    public List<Product> FindByName(string name)
-    {
-        return GetProducts()
-            .Where(product => product.Name.Contains(name, StringComparison.OrdinalIgnoreCase))
-            .ToList();
-    }
-    
-    // Returns all products in the chosen order.
+
+    // Returns all products in the chosen order: "id", "name" or "price".
     public List<Product> GetSorted(string sortBy)
     {
         var products = GetProducts();
@@ -87,8 +88,8 @@ public class ProductService : IProductService
         }
         catch (DaoException ex)
         {
-            // Keep the original error (ex) inside, so the cause is not lost.
-            throw new ServiceException("Could not load products.", ex);
+            // Add the DAL message, which includes the file path, and keep the original error.
+            throw new ServiceException("Could not load products. " + ex.Message, ex);
         }
     }
 }
