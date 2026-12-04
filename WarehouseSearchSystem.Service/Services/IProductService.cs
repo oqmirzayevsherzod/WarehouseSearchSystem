@@ -22,4 +22,6 @@ public interface IProductService
     
     // Returns all products sorted by "id", "name" or "price".
     List<Product> GetSorted(string sortBy);
+    
+    bool IsCategorySupported(string category);
 }

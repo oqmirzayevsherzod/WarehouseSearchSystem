@@ -92,4 +92,10 @@ public class ProductService : IProductService
             throw new ServiceException("Could not load products. " + ex.Message, ex);
         }
     }
+    private static readonly string[] SupportedCategories = { "dishes", "Cookware", "Food", "Metals" };
+    
+    public bool IsCategorySupported(string category)
+    {
+        return SupportedCategories.Contains(category, StringComparer.OrdinalIgnoreCase);
+    }
 }

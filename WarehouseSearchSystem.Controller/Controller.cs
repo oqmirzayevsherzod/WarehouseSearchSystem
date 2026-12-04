@@ -79,7 +79,19 @@ public class Controller
 
         if (type == "category")
         {
-            return FormatProducts(productService.FindByCategory(value));
+            if(!productService.IsCategorySupported(value))
+            {
+                return "Category not supported.";
+            }
+            
+            var products = productService.FindByCategory(value);
+            
+            if(products.Count == 0)
+            {
+                return $"No items found";
+            }
+            
+            return FormatProducts(products);
         }
 
         if (type == "id")
@@ -143,6 +155,7 @@ public class Controller
     }
 
     // Turns a list of products into text, one product per line.
+    // Turns a list of products into a table with a header row.
     private static string FormatProducts(List<Product> products)
     {
         if (products.Count == 0)
@@ -150,7 +163,22 @@ public class Controller
             return "No products found.";
         }
 
-        return string.Join(Environment.NewLine,
-            products.Select(p => $"{p.Id} {p.Name} {p.Category} {p.Price} {p.Quantity}"));
+        // Header row: the name of each column.
+        string header = "ID".PadRight(5)
+                        + "Name".PadRight(12)
+                        + "Category".PadRight(14)
+                        + "Price".PadRight(8)
+                        + "Quantity";
+
+        // One row per product. PadRight adds spaces so the columns line up.
+        var rows = products.Select(p =>
+            p.Id.ToString().PadRight(5)
+            + p.Name.PadRight(12)
+            + p.Category.PadRight(14)
+            + p.Price.ToString().PadRight(8)
+            + p.Quantity.ToString());
+
+        // Put the header first, then all the rows.
+        return string.Join(Environment.NewLine, new[] { header }.Concat(rows));
     }
 }
